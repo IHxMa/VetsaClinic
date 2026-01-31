@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetsa Veterinary Clinic - کلینیکی ڤێتێرینەری ڤێتسا</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            /* Colors - Light Mode */
+            --primary-color: #2a9d8f;
+            --primary-dark: #21867a;
+            --primary-light: #4db6ac;
+            --secondary-color: #264653;
+            --secondary-light: #345e72;
+            --accent-color: #e9c46a;
+            --accent-dark: #d4b152;
+            --hotel-color: #e76f51;
+            --hotel-dark: #d65c3e;
+            --clinic-color: #457b9d;
+            --clinic-dark: #3a6a8a;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #e76f51;
+            --info-color: #457b9d;
+            
+            /* Background & Text */
+            --light-bg: #f8f9fa;
+            --light-card: #ffffff;
+            --light-border: #e9ecef;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-border: #2d2d2d;
+            --text-light: #212529;
+            --text-dark: #e0e0e0;
+            --text-muted: #6c757d;
+            
+            /* Navbar */
+            --nav-bg-light: rgba(255, 255, 255, 0.98);
+            --nav-bg-dark: rgba(30, 30, 30, 0.98);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-xl: 0 12px 24px rgba(0,0,0,0.15);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-round: 50px;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+        }
+
+/* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary-color: #4db6ac;
+            --primary-dark: #3da89d;
+            --secondary-color: #a8dadc;
+            --secondary-light: #b8e6e8;
+            --accent-color: #e9c46a;
+            --hotel-color: #e76f51;
+            --clinic-color: #5a9bc1;
+            --light-bg: #121212;
+            --light-card: #1e1e1e;
+            --light-border: #2d2d2d;
+            --dark-bg: #0a0a0a;
+            --dark-card: #2d2d2d;
+            --dark-border: #3d3d3d;
+            --text-light: #e0e0e0;
+            --text-dark: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --nav-bg-light: rgba(30, 30, 30, 0.98);
+        }
+        
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--light-bg);
+            padding-top: 80px;
+            overflow-x: hidden;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: var(--space-md);
+            color: var(--secondary-color);
+        }
+        
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.5rem; }
+        h5 { font-size: 1.25rem; }
+        h6 { font-size: 1rem; }
+        
+        p {
+            margin-bottom: var(--space-md);
+            font-size: 1rem;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        
+        .loader-content {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .loader-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: var(--space-xl);
+            animation: pulse 2s infinite ease-in-out;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--space-md);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-lg);
+        }
+        
+        .loader-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 999;
+        }
+        
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.1s ease;
+            border-radius: 0 2px 2px 0;
+        }
+        
+        /* ===== FLOATING BUTTONS ===== */
+        .float-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 990;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .float-whatsapp {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .float-whatsapp:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .float-whatsapp::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: transform 0.6s ease;
+        }
+        
+        .float-whatsapp:hover::after {
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .float-phone {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+        }
+        
+        .float-phone:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: var(--nav-bg-light);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: var(--space-sm) 0;
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all var(--transition-normal);
+            border-bottom: 1px solid var(--light-border);
+        }
+        
+        .navbar.scrolled {
+            padding: var(--space-xs) 0;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            text-decoration: none;
+        }
+        
+        .navbar-logo {
+            height: 60px;
+            width: auto;
+            transition: all var(--transition-normal);
+        }
+        
+        .navbar.scrolled .navbar-logo {
+            height: 50px;
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .brand-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 0;
+            line-height: 1;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .navbar-nav {
+            gap: var(--space-sm);
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-light);
+            padding: var(--space-sm) var(--space-md) !important;
+            border-radius: var(--radius-round);
+            transition: all var(--transition-fast);
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            background-color: rgba(42, 157, 143, 0.1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link.active::after {
+            width: 60%;
+        }
+        
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--light-border);
+            color: var(--text-light);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-left: var(--space-md);
+        }
+        
+        .theme-toggle:hover {
+            background-color: var(--light-border);
+            transform: rotate(15deg);
+        }
+        
+        /* ===== LANGUAGE SWITCHER ===== */
+        .language-switcher {
+            display: flex;
+            gap: var(--space-xs);
+            margin-left: var(--space-md);
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--light-border);
+            color: var(--text-light);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-round);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .lang-btn:hover {
+            background-color: rgba(42, 157, 143, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .lang-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(rgba(38, 70, 83, 0.85), rgba(42, 157, 143, 0.9)), 
+                        url('https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: var(--space-xxl) 0;
+        }
+        
+        .hero-logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto var(--space-xl);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-xl);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: var(--space-xl);
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+        
+        .hero-icon {
+            font-size: 60px;
+            color: white;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            animation: bounce 3s ease-in-out infinite;
+        }
+        
+        .hero-icon:nth-child(1) { animation-delay: 0s; color: #FF6B6B; }
+        .hero-icon:nth-child(2) { animation-delay: 0.5s; }
+        .hero-icon:nth-child(3) { animation-delay: 1s; color: #4ECDC4; }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin-top: var(--space-xl);
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: var(--space-md) var(--space-xl);
+            font-weight: 700;
+            border-radius: var(--radius-round);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-clinic {
+            background: linear-gradient(135deg, var(--clinic-color), var(--clinic-dark));
+            color: white;
+            border: 2px solid var(--clinic-color);
+        }
+        
+        .btn-clinic:hover {
+            background: linear-gradient(135deg, var(--clinic-dark), var(--clinic-color));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-hotel {
+            background: linear-gradient(135deg, var(--hotel-color), var(--hotel-dark));
+            color: white;
+            border: 2px solid var(--hotel-color);
+        }
+        
+        .btn-hotel:hover {
+            background: linear-gradient(135deg, var(--hotel-dark), var(--hotel-color));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-lg {
+            padding: var(--space-lg) var(--space-xxl);
+            font-size: 1.1rem;
+        }
+        
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: var(--space-xxl) 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-xxl);
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            color: var(--secondary-color);
+            display: inline-block;
+        }
+        
+        .title-decoration {
+            width: 80px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--radius-round);
+            margin: 0 auto var(--space-lg);
+            position: relative;
+        }
+        
+        .title-decoration::before,
+        .title-decoration::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .title-decoration::before {
+            left: -20px;
+        }
+        
+        .title-decoration::after {
+            right: -20px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background-color: var(--light-bg);
+        }
+        
+        .about-content {
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xxl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-border);
+            margin-bottom: var(--space-xxl);
+        }
+        
+        .doctor-card {
+            text-align: center;
+            padding: var(--space-xl);
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-border);
+            transition: transform var(--transition-normal);
+            height: 100%;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .doctor-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            margin: 0 auto var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .doctor-name {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .doctor-title {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-lg);
+            font-weight: 500;
+        }
+        
+        .specializations {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-top: var(--space-lg);
+        }
+        
+        .specialization-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-round);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .specialization-badge.surgeon {
+            background: linear-gradient(135deg, var(--hotel-color), var(--hotel-dark));
+        }
+        
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            background-color: var(--light-card);
+        }
+        
+        .service-card {
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            height: 100%;
+            transition: all var(--transition-normal);
+            border: 1px solid var(--light-border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: height var(--transition-normal);
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: var(--space-lg);
+            transition: transform var(--transition-normal);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--space-md);
+            font-weight: 700;
+        }
+        
+        .service-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .service-card.hotel {
+            border-top: 5px solid var(--hotel-color);
+        }
+        
+        .service-card.hotel .service-icon {
+            color: var(--hotel-color);
+        }
+        
+        .service-card.clinic {
+            border-top: 5px solid var(--clinic-color);
+        }
+        
+        .service-card.clinic .service-icon {
+            color: var(--clinic-color);
+        }
+        
+        /* ===== PET CLINIC SECTION ===== */
+        .pet-clinic-section {
+            background: linear-gradient(135deg, rgba(69, 123, 157, 0.03), rgba(69, 123, 157, 0.08));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pet-clinic-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--clinic-color) 0%, transparent 70%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+        
+        .clinic-title {
+            color: var(--clinic-color) !important;
+        }
+        
+        .clinic-features {
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xxl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-border);
+            height: 100%;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--space-xl);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            background-color: var(--light-bg);
+            transition: all var(--transition-normal);
+            border: 1px solid transparent;
+        }
+        
+        .feature-item:hover {
+            background-color: rgba(69, 123, 157, 0.05);
+            border-color: var(--clinic-color);
+            transform: translateX(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--clinic-color);
+            margin-left: var(--space-lg);
+            flex-shrink: 0;
+        }
+        
+        .feature-content h4 {
+            color: var(--clinic-color);
+            margin-bottom: var(--space-sm);
+            font-size: 1.2rem;
+        }
+        
+        .clinic-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            height: 100%;
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .clinic-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .clinic-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ===== PET HOTEL SECTION ===== */
+        .pet-hotel-section {
+            background: linear-gradient(135deg, rgba(231, 111, 81, 0.03), rgba(231, 111, 81, 0.08));
+            position: relative;
+            overflow: hidden;
+        }
+
+.pet-hotel-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--hotel-color) 0%, transparent 70%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+        
+        .hotel-title {
+            color: var(--hotel-color) !important;
+        }
+        
+        .hotel-features {
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xxl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-border);
+            height: 100%;
+        }
+        
+        .hotel-features .feature-item:hover {
+            background-color: rgba(231, 111, 81, 0.05);
+            border-color: var(--hotel-color);
+        }
+        
+        .hotel-features .feature-icon {
+            color: var(--hotel-color);
+        }
+        
+        .hotel-features .feature-content h4 {
+            color: var(--hotel-color);
+        }
+        
+        .hotel-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            height: 100%;
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .hotel-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background-color: var(--light-bg);
+        }
+        
+        .contact-info-card {
+            background-color: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xxl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-border);
+            height: 100%;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--light-border);
+        }
+        
+        .contact-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-left: var(--space-lg);
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(42, 157, 143, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-details h4 {
+            color: var(--secondary-color);
+            margin-bottom: var(--space-sm);
+            font-size: 1.2rem;
+        }
+        
+        .contact-details p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        
+        .phone-numbers {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: var(--space-sm);
+        }
+        
+        .social-media {
+            margin-top: var(--space-xxl);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .social-instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        
+        .social-facebook {
+            background: linear-gradient(45deg, #1877F2, #0A5EBE);
+        }
+        
+        .social-snapchat {
+            background: linear-gradient(45deg, #FFFC00, #FFD700);
+            color: #000 !important;
+        }
+        
+        .social-whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+        }
+        
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+            margin-top: var(--space-xl);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: var(--space-xxl) 0 var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .footer-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .footer-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .footer-heading {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: var(--space-lg);
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .working-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .working-hours li:last-child {
+            border-bottom: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: var(--space-xl);
+            margin-top: var(--space-xxl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes ripple {
+            0% { transform: scale(0, 0); opacity: 1; }
+            20% { transform: scale(25, 25); opacity: 1; }
+            100% { opacity: 0; transform: scale(40, 40); }
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 3rem; }
+            .section-title h2 { font-size: 2.2rem; }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .section { padding: var(--space-xl) 0; }
+            .section-title h2 { font-size: 2rem; }
+            .hero-icons { gap: var(--space-lg); }
+            .hero-icon { font-size: 50px; }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            .hero-icons { gap: var(--space-md); }
+            .hero-icon { font-size: 40px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .float-buttons { bottom: 20px; left: 20px; }
+            .float-whatsapp, .float-phone { width: 50px; height: 50px; font-size: 22px; }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-logo { width: 140px; height: 140px; }
+            .section-title h2 { font-size: 1.6rem; }
+            .container { padding: 0 var(--space-md); }
+            .about-content, .clinic-features, .hotel-features, .contact-info-card {
+                padding: var(--space-xl);
+            }
+            .feature-item { padding: var(--space-md); }
+        }
+        
+        /* ===== LANGUAGE TEXT CLASSES ===== */
+        .text-ku { display: block; }
+        .text-ar { display: none; }
+        .text-en { display: none; }
+        
+        .lang-ku .text-ku { display: block; }
+        .lang-ku .text-ar,
+        .lang-ku .text-en { display: none; }
+        
+        .lang-ar .text-ar { display: block; }
+        .lang-ar .text-ku,
+        .lang-ar .text-en { display: none; }
+        
+        .lang-en .text-en { display: block; }
+        .lang-en .text-ku,
+        .lang-en .text-ar { display: none; }
+    </style>
+</head>
+<body class="lang-ku">
+    
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="https://z-cdn-media.chatglm.cn/files/bc413b93-ed20-48dd-b309-3c332d93f0f6.jpeg?auth_key=1868670634-c007f0eefbf14ff792af72b83f4542aa-0-08026075ebcf0dc4fbdd1c95665d18d8" alt="VETSA" class="loader-logo">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">VETSA Veterinary Clinic</div>
+        </div>
+    </div>
+
+<!-- Scroll Progress -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="float-buttons">
+        <a href="https://wa.me/9647504066055" class="float-whatsapp" target="_blank" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+9647504066055" class="float-phone" aria-label="Phone">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="https://z-cdn-media.chatglm.cn/files/bc413b93-ed20-48dd-b309-3c332d93f0f6.jpeg?auth_key=1868670634-c007f0eefbf14ff792af72b83f4542aa-0-08026075ebcf0dc4fbdd1c95665d18d8" alt="VETSA" class="navbar-logo">
+                <div class="brand-text">
+                    <div class="brand-title">VETSA</div>
+                    <div class="brand-subtitle">
+                        <span class="text-ku">کلینیکی ڤێتێرینەری</span>
+                        <span class="text-ar">عيادة فيتسا البيطرية</span>
+                        <span class="text-en">Veterinary Clinic</span>
+                    </div>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="fas fa-home me-2"></i>
+                            <span class="text-ku">سەرەکی</span>
+                            <span class="text-ar">الرئيسية</span>
+                            <span class="text-en">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <span class="text-ku">دەربارە</span>
+                            <span class="text-ar">من نحن</span>
+                            <span class="text-en">About</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">
+                            <i class="fas fa-concierge-bell me-2"></i>
+                            <span class="text-ku">خزمەتگوزارییەکان</span>
+                            <span class="text-ar">خدماتنا</span>
+                            <span class="text-en">Services</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pet-clinic">
+                            <i class="fas fa-clinic-medical me-2"></i>
+                            <span class="text-ku">کلینیکی ئاژەڵ</span>
+                            <span class="text-ar">العيادة البيطرية</span>
+                            <span class="text-en">Pet Clinic</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pet-hotel">
+                            <i class="fas fa-hotel me-2"></i>
+                            <span class="text-ku">هۆتێلی ئاژەڵ</span>
+                            <span class="text-ar">فندق الحيوانات</span>
+                            <span class="text-en">Pet Hotel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <i class="fas fa-address-book me-2"></i>
+                            <span class="text-ku">پەیوەندی</span>
+                            <span class="text-ar">تواصل معنا</span>
+                            <span class="text-en">Contact</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center ms-3">
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="language-switcher">
+                        <button class="lang-btn active" onclick="switchLanguage('ku')">کوردی</button>
+                        <button class="lang-btn" onclick="switchLanguage('ar')">عربي</button>
+                        <button class="lang-btn" onclick="switchLanguage('en')">English</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <img src="https://z-cdn-media.chatglm.cn/files/bc413b93-ed20-48dd-b309-3c332d93f0f6.jpeg?auth_key=1868670634-c007f0eefbf14ff792af72b83f4542aa-0-08026075ebcf0dc4fbdd1c95665d18d8" alt="VETSA" class="hero-logo">
+                
+                <div class="hero-icons">
+                    <i class="fas fa-paw hero-icon"></i>
+                    <i class="fas fa-stethoscope hero-icon"></i>
+                    <i class="fas fa-paw hero-icon"></i>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="text-ku">کلینیکی ڤێتێرینەری ڤێتسا</span>
+                    <span class="text-ar">عيادة فيتسا البيطرية</span>
+                    <span class="text-en">Vetsa Veterinary Clinic</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    <span class="text-ku">پێشکەشکردنی باشترین چارەسەری پزیشکی بۆ ئاژەڵە ماڵییەکان لە هەولێر</span>
+                    <span class="text-ar">تقديم أفضل رعاية طبية للحيوانات الأليفة في أربيل</span>
+                    <span class="text-en">Providing the best medical care for pets in Erbil</span>
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i class="fas fa-phone-alt me-2"></i>
+                        <span class="text-ku">پەیوەندی بگرە</span>
+                        <span class="text-ar">تواصل معنا</span>
+                        <span class="text-en">Contact Us</span>
+                    </a>
+                    <a href="#pet-clinic" class="btn btn-clinic btn-lg">
+                        <i class="fas fa-clinic-medical me-2"></i>
+                        <span class="text-ku">کلینیکی ئاژەڵ</span>
+                        <span class="text-ar">العيادة البيطرية</span>
+                        <span class="text-en">Pet Clinic</span>
+                    </a>
+                    <a href="#pet-hotel" class="btn btn-hotel btn-lg">
+                        <i class="fas fa-hotel me-2"></i>
+                        <span class="text-ku">هۆتێلی ئاژەڵ</span>
+                        <span class="text-ar">فندق الحيوانات</span>
+                        <span class="text-en">Pet Hotel</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>
+                    <span class="text-ku">دەربارەی ئێمە</span>
+                    <span class="text-ar">من نحن</span>
+                    <span class="text-en">About Us</span>
+                </h2>
+                <div class="title-decoration"></div>
+                <p class="section-subtitle">
+                    <span class="text-ku">کلینیکی ڤێتێرینەری ڤێتسا - پێشکەشکاری سەرەکی چارەسەری پزیشکی بۆ ئاژەڵە ماڵییەکان</span>
+                    <span class="text-ar">عيادة فيتسا البيطرية - مزود الرعاية الطبية الرئيسي للحيوانات الأليفة</span>
+                    <span class="text-en">Vetsa Veterinary Clinic - Premier provider of medical care for pets</span>
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="doctor-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a2744594-9ce4-4676-8854-0182bbc59ce0.jpeg?auth_key=1868670634-1c203b6be1fc4f5b8b3b42448cdc28a7-0-f6061e2e54bc811c9144c63172bff1c7" alt="Dr. Saman" class="doctor-image">
+                        <h3 class="doctor-name">د. سامان ئیبراهیم</h3>
+                        <p class="doctor-title">
+                            <span class="text-ku">دامەزرێنەر و بەڕێوەبەری کلینیک</span>
+                            <span class="text-ar">المؤسس والمدير</span>
+                            <span class="text-en">Founder & Manager</span>
+                        </p>
+                        
+                        <div class="specializations">
+                            <span class="specialization-badge">
+                                <span class="text-ku">ڤێتێرینەری</span>
+                                <span class="text-ar">طبيب بيطري</span>
+                                <span class="text-en">Veterinarian</span>
+                            </span>
+                            <span class="specialization-badge surgeon">
+                                <span class="text-ku">نەشتەرگەر</span>
+                                <span class="text-ar">جراح</span>
+                                <span class="text-en">Surgeon</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
+                    <div class="about-content">
+                        <h3 class="mb-4">
+                            <span class="text-ku">کلینیکی ڤێتێرینەری ڤێتسا</span>
+                            <span class="text-ar">عيادة فيتسا البيطرية</span>
+                            <span class="text-en">Vetsa Veterinary Clinic</span>
+                        </h3>
+                        
+                        <p>
+                            <span class="text-ku">
+                                کلینیکی ڤێتێرینەری ڤێتسا یەکێکە لە پیشەگەرترین و پێشکەوتووترین کلینیکەکانی چارەسەری ئاژەڵە ماڵییەکان لە هەولێر. 
+                                ئێمە بە کۆمەڵێک پزیشکی بەتوانا و ئەزمووندار کار دەکەین کە هەموویان پسپۆڕی تایبەتیان هەیە لە بواری ڤێتێرینەریدا.
+                            </span>
+                            <span class="text-ar">
+                                عيادة فيتسا البيطرية هي واحدة من أكثر العيادات احترافية وتقدماً في رعاية الحيوانات الأليفة في أربيل. 
+                                نحن نعمل مع فريق من الأطباء المؤهلين وذوي الخبرة، كل منهم لديه تخصص في مجال الطب البيطري.
+                            </span>
+                            <span class="text-en">
+                                Vetsa Veterinary Clinic is one of the most professional and advanced pet care clinics in Erbil. 
+                                We work with a team of qualified and experienced veterinarians, each with specialized expertise in veterinary medicine.
+                            </span>
+                        </p>
+                        
+                        <div class="row mt-4">
+<div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">ناونیشان</span>
+                                            <span class="text-ar">العنوان</span>
+                                            <span class="text-en">Address</span>
+                                        </h4>
+                                        <p class="text-ku">هەولێر، شەقامی ١٠٠ مەتر، بەرامبەر نەخۆشخانەی ڕێزگاری، نزیک ئاوامێدیكا</p>
+                                        <p class="text-ar">أربيل، شارع المئة متر، مقابل مستشفى رزجاري، قرب أواميديكا</p>
+                                        <p class="text-en">Erbil, 100 Meter Street, opposite Rizgary Hospital, near Awamedica</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">کاتەکانی کارکردن</span>
+                                            <span class="text-ar">ساعات العمل</span>
+                                            <span class="text-en">Working Hours</span>
+                                        </h4>
+                                        <p class="text-ku"><strong>هەفتانە ٧ ڕۆژ:</strong> ڕۆژانە ٢٤ کاتژمێر</p>
+                                        <p class="text-ar"><strong>٧ أيام في الأسبوع:</strong> ٢٤ ساعة يومياً</p>
+                                        <p class="text-en"><strong>7 Days a week:</strong> 24 Hours a day</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Services Section -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>
+                    <span class="text-ku">خزمەتگوزارییەکان</span>
+                    <span class="text-ar">خدماتنا</span>
+                    <span class="text-en">Our Services</span>
+                </h2>
+                <div class="title-decoration"></div>
+                <p class="section-subtitle">
+                    <span class="text-ku">خزمەتگوزاری پێشکەوتوو و تەواو بۆ هەموو پێداویستییەکانی ئاژەڵە ماڵییەکان</span>
+                    <span class="text-ar">خدمات متقدمة وشاملة لجميع احتياجات الحيوانات الأليفة</span>
+                    <span class="text-en">Advanced and comprehensive services for all pet needs</span>
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Veterinary Services -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">پشکنینی پزیشکی</span>
+                            <span class="text-ar">فحص طبي</span>
+                            <span class="text-en">Medical Checkup</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">پشکنینی تەندروستی و دیاریکردنی نەخۆشیەکانی ئاژەڵەکان بە ئامێری پێشکەوتوو</span>
+                            <span class="text-ar">فحوصات صحية وتشخيص أمراض الحيوانات بأجهزة متقدمة</span>
+                            <span class="text-en">Health checkups and disease diagnosis with advanced equipment</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">نەشتەرگەری</span>
+                            <span class="text-ar">جراحة</span>
+                            <span class="text-en">Surgery</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">هەموو جۆرە نەشتەرگەرییەکان بە باشترین ئامێرە پزیشکییەکان و ژینگەی ستێریل</span>
+                            <span class="text-ar">جميع أنواع العمليات الجراحية بأفضل المعدات الطبية وبيئة معقمة</span>
+                            <span class="text-en">All types of surgeries with the best medical equipment and sterile environment</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">تاقیکردنەوەی خوێن</span>
+                            <span class="text-ar">فحوصات الدم</span>
+                            <span class="text-en">Blood Tests</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">تاقیکردنەوە و شیکاری خوێن لە تاقیگەی پێشکەوتووی کلینیکەکە</span>
+                            <span class="text-ar">فحوصات وتحليلات الدم في المختبر المتقدم للعيادة</span>
+                            <span class="text-en">Blood tests and analysis in the clinic's advanced laboratory</span>
+                        </p>
+
+</div>
+                </div>
+                
+                <!-- Pet Hotel Services -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card hotel">
+                        <div class="service-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">ژوورێکی ئارام</span>
+                            <span class="text-ar">غرف مريحة</span>
+                            <span class="text-en">Comfortable Rooms</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">ژوورێکی پاک و ئارام بۆ ئاژەڵەکەت لە کاتێکدا تۆ لە شاری دەرەوەیت</span>
+                            <span class="text-ar">غرف نظيفة ومريحة لحيوانك الأليف أثناء غيابك خارج المدينة</span>
+                            <span class="text-en">Clean and comfortable rooms for your pet while you're away from city</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card hotel">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">خواردن و چاودێری</span>
+                            <span class="text-ar">تغذية ورعاية</span>
+                            <span class="text-en">Feeding & Care</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">خواردن و چاودێری تایبەت بەپێی پلانی خۆراکی و پێداویستییە تایبەتەکانی ئاژەڵەکەت</span>
+                            <span class="text-ar">تغذية ورعاية خاصة وفقاً للخطط الغذائية واحتياجات حيوانك الخاصة</span>
+                            <span class="text-en">Special feeding and care according to dietary plans and your pet's specific needs</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Pet Clinic Services (CHANGED TO FREE SERVICE) -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card clinic">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="service-title">
+                            <span class="text-ku">خزمەتگوزاری خۆڕایی بۆ ئاژەلانی دەرەوە</span>
+                            <span class="text-ar">خدمة مجانية للحيوانات الشاردة</span>
+                            <span class="text-en">Free Service for Stray Animals</span>
+                        </h3>
+                        <p class="service-description">
+                            <span class="text-ku">چارەسەری پزیشکی بەبێ پارە بۆ ئاژەڵانی دەرەوە و خێزان بە مەبەستی پاراستنیان</span>
+                            <span class="text-ar">رعاية طبية مجانية للحيوانات الشاردة والعوائل بهدف حمايتهم</span>
+                            <span class="text-en">Free medical care for stray animals and families to protect them</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Pet Clinic Section (FIRST) -->
+    <section id="pet-clinic" class="section pet-clinic-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 class="clinic-title">
+                    <i class="fas fa-clinic-medical me-3"></i>
+                    <span class="text-ku">کلینیکی ئاژەڵەکان</span>
+                    <span class="text-ar">العيادة البيطرية</span>
+                    <span class="text-en">Pet Clinic</span>
+                </h2>
+                <div class="title-decoration"></div>
+                <p class="section-subtitle">
+                    <span class="text-ku">دڵنیابوون لە تەندروستی و باشی ئاژەڵەکەت لە ڕێگەی پشکنینی ئاسایی و چارەسەرە تایبەتەکان</span>
+                    <span class="text-ar">ضمان صحة وسلامة حيوانك الأليف من خلال الفحوصات المنتظمة والعلاجات المتخصصة</span>
+                    <span class="text-en">Ensuring your pet's health and well-being through regular check-ups and specialized treatments</span>
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="clinic-features">
+                        <h3 class="mb-4">
+                            <span class="text-ku">خزمەتگوزارییەکانی کلینیک</span>
+                            <span class="text-ar">خدمات العيادة</span>
+                            <span class="text-en">Clinic Services</span>
+                        </h3>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">پشکنینی تەندروستی</span>
+                                    <span class="text-ar">فحوصات دورية</span>
+                                    <span class="text-en">Wellness Exams</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">پشکنینی تەندروستی ڕۆتین و تەندروستی گشتی بۆ ئاژەڵەکان</span>
+                                    <span class="text-ar">فحوصات صحية دورية وصحة عامة للحيوانات</span>
+                                    <span class="text-en">Routine health checkups and general wellness exams for pets</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-syringe"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">پێکوتەکان</span>
+                                    <span class="text-ar">التطعيمات</span>
+                                    <span class="text-en">Vaccinations</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">هەموو جۆرە پێکوتە پێویستەکان بۆ پاراستنی ئاژەڵەکان لە نەخۆشییەکان</span>
+                                    <span class="text-ar">جميع اللقاحات اللازمة لحماية الحيوانات من الأمراض</span>
+                                    <span class="text-en">All necessary vaccinations for protecting pets from diseases</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-tooth"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+<span class="text-ku">چاودێری ددان</span>
+<span class="text-ar">رعاية الأسنان</span>
+                                    <span class="text-en">Dental Care</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">چاودێری و چارەسەری ددانی ئاژەڵەکان لەلایەن پسپۆڕەکانەوە</span>
+                                    <span class="text-ar">رعاية وعلاج أسنان الحيوانات من قبل المتخصصين</span>
+                                    <span class="text-en">Dental care and treatment for pets by specialists</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Feature Changed to Free Service -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">خزمەتگوزاری خۆڕایی بۆ ئاژەلانی دەرەوە</span>
+                                    <span class="text-ar">خدمة مجانية للحيوانات الشاردة</span>
+                                    <span class="text-en">Free Service for Stray Animals</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">پاراستن و چارەسەری کاریگەر بەبێ پارە بۆ ئاژەڵانی دەرەوە</span>
+                                    <span class="text-ar">حماية ورعاية فعالة مجانية للحيوانات الشاردة</span>
+                                    <span class="text-en">Effective protection and care free of charge for stray animals</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="https://wa.me/9647504066055" class="btn btn-clinic btn-lg">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                <span class="text-ku">واتساپ: 0750 406 6055</span>
+                                <span class="text-ar">واتساب: 0750 406 6055</span>
+                                <span class="text-en">WhatsApp: 0750 406 6055</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="clinic-image">
+                        <!-- Vet Exam Image -->
+                        <img src="https://z-cdn-media.chatglm.cn/files/4e0a8bcc-913d-4c20-967a-435943ab64bf.jpeg?auth_key=1868670634-1ebc13ccc6324bb0a4c48f6e6093d751-0-492b8688f8856f8f3549171e3a5fa342" alt="Vet Examining Cat">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Pet Hotel Section (SECOND) -->
+    <section id="pet-hotel" class="section pet-hotel-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 class="hotel-title">
+                    <i class="fas fa-hotel me-3"></i>
+                    <span class="text-ku">هۆتێلی ئاژەڵەکان</span>
+                    <span class="text-ar">فندق الحيوانات</span>
+                    <span class="text-en">Pet Hotel</span>
+                </h2>
+                <div class="title-decoration"></div>
+                <p class="section-subtitle">
+                    <span class="text-ku">پێشکەشکردنی ژینگەیەکی ئارام و سەلامەت بۆ ئاژەڵەکەت لە کاتێکدا تۆ لە دەرەوەی شاریت</span>
+                    <span class="text-ar">توفير بيئة مريحة وآمنة لحيوانك الأليف أثناء سفرك خارج المدينة</span>
+                    <span class="text-en">Providing a comfortable and safe environment for your pet while you're away from city</span>
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="hotel-image">
+                        <!-- Cat Hotel Image -->
+                        <img src="https://z-cdn-media.chatglm.cn/files/495836d6-3417-46b4-a7e7-5436087d5573.jpeg?auth_key=1868670634-892702c238c342a5b2d4d06ce35cdec1-0-d066427b14e67f3019c061989925b695" alt="Pet Hotel Cats">
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="hotel-features">
+                        <h3 class="mb-4">
+                            <span class="text-ku">تایبەتمەندییەکانی هۆتێل</span>
+                            <span class="text-ar">ميزات الفندق</span>
+                            <span class="text-en">Hotel Features</span>
+                        </h3>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">ژوورێکی ئارام</span>
+                                    <span class="text-ar">أماكن مريحة</span>
+                                    <span class="text-en">Comfortable Accommodations</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">ژوورێکی پاک و ئارام بۆ ئاژەڵەکەت بە هەووای باش و ڕوناکی سروشتی</span>
+                                    <span class="text-ar">غرف نظيفة ومريحة لحيوانك مع تهوية جيدة وإضاءة طبيعية</span>
+                                    <span class="text-en">Clean and comfortable rooms for your pet with good ventilation and natural lighting</span>
+                                </p>
+                            </div>
+</div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">چاودێری تایبەت</span>
+                                    <span class="text-ar">رعاية شخصية</span>
+                                    <span class="text-en">Personalized Care</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">چاودێری تایبەتی هەر ئاژەڵێک بەپێی پێداویستی و شێوازی ژیانی</span>
+                                    <span class="text-ar">رعاية فردية لكل حيوان حسب احتياجاته ونمط حياته</span>
+                                    <span class="text-en">Individual care for each pet according to their needs and lifestyle</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">یاری و ڕاهێنان</span>
+                                    <span class="text-ar">لعب وتمارين</span>
+                                    <span class="text-en">Play & Exercise</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">کاتێکی یاری و ڕاهێنانی ڕۆژانە بۆ پاراستنی تەندروستی و وزنی ئاژەڵەکان</span>
+                                    <span class="text-ar">وقت لعب وتمرين يومي للحفاظ على صحة ووزن الحيوانات</span>
+                                    <span class="text-en">Daily playtime and exercise to maintain pets' health and weight</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>
+                                    <span class="text-ku">سەلامەتی تەواو</span>
+                                    <span class="text-ar">أمان كامل</span>
+                                    <span class="text-en">Full Safety</span>
+                                </h4>
+                                <p>
+                                    <span class="text-ku">ژینگەیەکی سەلامەت و پارێزراو بە سیستەمی چاودێری ٢٤ کاتژمێری</span>
+                                    <span class="text-ar">بيئة آمنة ومحمية بنظام مراقبة ٢٤ ساعة</span>
+                                    <span class="text-en">Safe and secure environment with 24-hour monitoring system</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="https://wa.me/9647504066055" class="btn btn-hotel btn-lg">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                <span class="text-ku">واتساپ: 0750 406 6055</span>
+                                <span class="text-ar">واتساب: 0750 406 6055</span>
+                                <span class="text-en">WhatsApp: 0750 406 6055</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Contact Section (Form Removed) -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>
+                    <span class="text-ku">پەیوەندی</span>
+                    <span class="text-ar">تواصل معنا</span>
+                    <span class="text-en">Contact Us</span>
+                </h2>
+                <div class="title-decoration"></div>
+                <p class="section-subtitle">
+                    <span class="text-ku">پەیوەندیمان پێوە بکە بۆ هەر پرسیارێک یان نواندنی کاتی</span>
+                    <span class="text-ar">اتصل بنا لأي استفسار أو لحجز موعد</span>
+                    <span class="text-en">Contact us for any inquiries or appointment scheduling</span>
+                </p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Info Column (Full Width) -->
+                <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-info-card">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">ژمارەی مۆبایل</span>
+                                            <span class="text-ar">رقم الهاتف</span>
+                                            <span class="text-en">Phone Numbers</span>
+                                        </h4>
+                                        <div class="phone-numbers">
+                                            <div>0750 475 8095</div>
+                                            <div>0750 406 6055</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">واتساپ</span>
+                                            <span class="text-ar">واتساب</span>
+                                            <span class="text-en">WhatsApp</span>
+                                        </h4>
+                                        <p class="text-ku">واتساپ هۆتێل: 0750 406 6055</p>
+                                        <p class="text-ku">واتساپ کلینیک: 0750 406 6055</p>
+                                        <p class="text-ar">واتساب فندق: 0750 406 6055</p>
+                                        <p class="text-ar">واتساب عيادة: 0750 406 6055</p>
+                                        <p class="text-en">Hotel WhatsApp: 0750 406 6055</p>
+                                        <p class="text-en">Clinic WhatsApp: 0750 406 6055</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">ئیمەیڵ</span>
+<span class="text-ar">البريد الإلكتروني</span>
+                                            <span class="text-en">Email</span>
+                                        </h4>
+                                        <p>info@vetsaclinic.com</p>
+                                        <p>pet.hotel@vetsaclinic.com</p>
+                                        <p>pet.clinic@vetsaclinic.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">ناونیشان</span>
+                                            <span class="text-ar">العنوان</span>
+                                            <span class="text-en">Address</span>
+                                        </h4>
+                                        <p class="text-ku">هەولێر، شەقامی ١٠٠ مەتر، بەرامبەر نەخۆشخانەی ڕێزگاری، نزیک ئاوامێدیكا</p>
+                                        <p class="text-ar">أربيل، شارع المئة متر، مقابل مستشفى رزجاري، قرب أواميديكا</p>
+                                        <p class="text-en">Erbil, 100 Meter Street, opposite Rizgary Hospital, near Awamedica</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3216.447697064832!2d43.97981931526468!3d36.19094698008436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40074a39f5a2a66d%3A0x5d6e2c1c8c4c4c4!2s100%20Meter%20St%2C%20Erbil!5e0!3m2!1sen!2siq!4v1620000000000!5m2!1sen!2siq" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="VETSA Clinic Location">
+                            </iframe>
+                        </div>
+                        
+                        <!-- Working Hours and Social Media -->
+                        <div class="row mt-4">
+                             <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">کاتەکانی کارکردن</span>
+                                            <span class="text-ar">ساعات العمل</span>
+                                            <span class="text-en">Working Hours</span>
+                                        </h4>
+                                        <p class="text-ku"><strong>هەفتانە ٧ ڕۆژ:</strong> ڕۆژانە ٢٤ کاتژمێر</p>
+                                        <p class="text-ar"><strong>٧ أيام في الأسبوع:</strong> ٢٤ ساعة يومياً</p>
+                                        <p class="text-en"><strong>7 Days a week:</strong> 24 Hours a day</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-share-alt"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>
+                                            <span class="text-ku">تۆڕە کۆمەڵایەتیەکان</span>
+                                            <span class="text-ar">وسائل التواصل</span>
+                                            <span class="text-en">Social Media</span>
+                                        </h4>
+                                        <div class="social-links" style="justify-content: flex-start;">
+                                            <a href="https://instagram.com/vetesalveterinaryclinic" class="social-link social-instagram" target="_blank" style="width: 35px; height: 35px; font-size: 1rem;">
+                                                <i class="fab fa-instagram"></i>
+                                            </a>
+                                            <a href="https://instagram.com/drsamanvet" class="social-link social-instagram" target="_blank" style="width: 35px; height: 35px; font-size: 1rem;">
+                                                <i class="fab fa-instagram"></i>
+                                            </a>
+                                            <a href="https://facebook.com/erbilopetcenter2" class="social-link social-facebook" target="_blank" style="width: 35px; height: 35px; font-size: 1rem;">
+                                                <i class="fab fa-facebook-f"></i>
+                                            </a>
+                                            <a href="https://snapchat.com/add/drsamanvet" class="social-link social-snapchat" target="_blank" style="width: 35px; height: 35px; font-size: 1rem;">
+                                                <i class="fab fa-snapchat-ghost"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://z-cdn-media.chatglm.cn/files/bc413b93-ed20-48dd-b309-3c332d93f0f6.jpeg?auth_key=1868670634-c007f0eefbf14ff792af72b83f4542aa-0-08026075ebcf0dc4fbdd1c95665d18d8" alt="VETSA" class="footer-logo">
+                    <h3 class="footer-title">VETSA</h3>
+                    <p class="footer-subtitle">
+                        <span class="text-ku">کلینیکی ڤێتێرینەری</span>
+                        <span class="text-ar">عيادة فيتسا البيطرية</span>
+                        <span class="text-en">Veterinary Clinic</span>
+                    </p>
+                    <p>
+                        <span class="text-ku">باشترین چارەسەری پزیشکی بۆ ئاژەڵە ماڵییەکان</span>
+                        <span class="text-ar">أفضل رعاية طبية للحيوانات الأليفة</span>
+                        <span class="text-en">The best medical care for your pets</span>
+                    </p>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="footer-heading">
+                        <span class="text-ku">پەیوەندیمان پێوە بکە</span>
+                        <span class="text-ar">تواصل معنا</span>
+                        <span class="text-en">Contact Us</span>
+                    </h4>
+                    <ul class="footer-links">
+                        <li>
+                            <i class="fas fa-phone me-2"></i>
+                            <span>0750 475 8095</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone me-2"></i>
+                            <span>0750 406 6055</span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp me-2"></i>
+                            <span>
+                                <span class="text-ku">واتساپ هۆتێل: 0750 406 6055</span>
+                                <span class="text-ar">واتساب فندق: 0750 406 6055</span>
+                                <span class="text-en">Hotel WhatsApp: 0750 406 6055</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp me-2"></i>
+                            <span>
+                                <span class="text-ku">واتساپ کلینیک: 0750 406 6055</span>
+                                <span class="text-ar">واتساب عيادة: 0750 406 6055</span>
+                                <span class="text-en">Clinic WhatsApp: 0750 406 6055</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope me-2"></i>
+                            <span>info@vetsaclinic.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <span>
+                                <span class="text-ku">هەولێر، شەقامی ١٠٠ مەتر</span>
+                                <span class="text-ar">أربيل، شارع المئة متر</span>
+                                <span class="text-en">Erbil, 100 Meter Street</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <h4 class="footer-heading">
+                        <span class="text-ku">کاتەکانی کارکردن</span>
+                        <span class="text-ar">ساعات العمل</span>
+                        <span class="text-en">Working Hours</span>
+                    </h4>
+                    <ul class="working-hours">
+                        <li>
+                            <span class="text-ku"><strong>هەفتانە ٧ ڕۆژ:</strong></span>
+                            <span class="text-ar"><strong>٧ أيام في الأسبوع:</strong></span>
+<span class="text-en"><strong>7 Days a week:</strong></span>
+                            <span class="text-ku">ڕۆژانە ٢٤ کاتژمێر</span>
+                            <span class="text-ar">٢٤ ساعة يومياً</span>
+                            <span class="text-en">24 Hours a day</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <h5 class="footer-heading">
+                            <span class="text-ku">دامەزرێنەر و بەڕێوەبەر</span>
+                            <span class="text-ar">المؤسس والمدير</span>
+                            <span class="text-en">Founder & Manager</span>
+                        </h5>
+                        <p>
+                            <span class="text-ku">د. سامان ئیبراهیم (ڤێتێرینەری و نەشتەرگەر)</span>
+                            <span class="text-ar">د. سامان إبراهيم (طبيب بيطري وجراح)</span>
+                            <span class="text-en">Dr. Saman Ibrahim (Veterinarian & Surgeon)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright" data-aos="fade-up" data-aos-delay="400">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>
+                            <span class="text-ku">© ٢٠٢٤ کلینیکی ڤێتێرینەری ڤێتسا. هەموو مافەکان پارێزراون.</span>
+                            <span class="text-ar">© ٢٠٢٤ عيادة فيتسا البيطرية. جميع الحقوق محفوظة.</span>
+                            <span class="text-en">© 2024 Vetsa Veterinary Clinic. All rights reserved.</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p>
+                            <span class="text-ku">واتساپ: 0750 406 6055 | تەلەفۆن: 0750 475 8095</span>
+                            <span class="text-ar">واتساب: 0750 406 6055 | هاتف: 0750 475 8095</span>
+                            <span class="text-en">WhatsApp: 0750 406 6055 | Phone: 0750 475 8095</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        // Scroll Progress
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+            
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Update active nav link
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+             if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                    }
+            });
+        });
+        
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            
+            // Save to localStorage
+            localStorage.setItem('theme', newTheme);
+            
+            // Update icon
+            const icon = document.querySelector('.theme-toggle i');
+            if (newTheme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeIcon = document.querySelector('.theme-toggle i');
+        if (savedTheme === 'dark') {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Language Switching
+        function switchLanguage(lang) {
+            // Update body class
+            document.body.classList.remove('lang-ku', 'lang-ar', 'lang-en');
+         document.body.classList.add(`lang-${lang}`);
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Save to localStorage
+            localStorage.setItem('language', lang);
+        }
+        
+        // Load saved language
+        const savedLang = localStorage.getItem('language') || 'ku';
+    document.body.classList.add(`lang-${savedLang}`);
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.textContent.includes(savedLang === 'ku' ? 'کوردی' : 
+                                       savedLang === 'ar' ? 'عربي' : 'English')) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
